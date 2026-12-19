@@ -33,6 +33,7 @@ const char *ABOUT_HTML_EN = R"(
 <li>This software is free and open-source.</li>
 <li>If you find it useful, consider supporting future development:</li>
 <li>Bitcoin (BTC): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
+<li>Please send your suggestions and comments to: status.off@mail.ru</li>
 </ul>
 </p>
 )";
@@ -59,6 +60,7 @@ const char *ABOUT_HTML_RU = R"(
 <li>Программа распространяется бесплатно.</li>
 <li>Если она оказалась вам полезной, вы можете поддержать дальнейшую разработку проекта.</li>
 <li>Поддержать (Bitcoin): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
+<li>Пожелания и комментарии присылайте: status.off@mail.ru</li>
 </ul>
 </p>
 )";
