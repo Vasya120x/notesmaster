@@ -62,7 +62,7 @@ jobs:
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=${{ env.Qt6_DIR }}
 
       - name: Build
-        run: cmake --build build -j$(nproc)
+        run: cmake --build build -j1 2>&1 | tee build.log; if [ ${PIPESTATUS[0]} -ne 0 ]; then grep -i "error:" build.log | head -n 5 | while read -r line; do echo "::error::$line"; done; exit 1; fi
 
       - name: Download appimagetool
         run: |
