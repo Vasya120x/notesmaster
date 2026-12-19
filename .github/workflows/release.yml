@@ -61,19 +61,30 @@ jobs:
       - name: Build
         run: cmake --build build -j$(nproc)
 
-      - name: Download linuxdeploy
+      - name: Download appimagetool
         run: |
-          wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-          wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
-          chmod +x linuxdeploy-x86_64.AppImage linuxdeploy-plugin-qt-x86_64.AppImage
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool-x86_64.AppImage
 
       - name: Package AppImage
         env:
           APPIMAGE_EXTRACT_AND_RUN: '1'
           ARCH: x86_64
         run: |
-          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
-          cp build/NotesMaster AppDir/usr/bin/NotesMaster
+          mkdir -p AppDir/usr/bin AppDir/usr/lib AppDir/usr/plugins/platforms AppDir/usr/plugins/sqldrivers AppDir/usr/share/icons/hicolor/256x256/apps
+          cp build/NotesMaster AppDir/usr/bin/
+          cp "${{ env.Qt6_DIR }}"/lib/libQt6*.so* AppDir/usr/lib/
+          cp "${{ env.Qt6_DIR }}"/lib/libicu*.so* AppDir/usr/lib/ 2>/dev/null || true
+          cp "${{ env.Qt6_DIR }}/plugins/platforms/libqxcb.so" AppDir/usr/plugins/platforms/
+          cp "${{ env.Qt6_DIR }}/plugins/sqldrivers/libqsqlite.so" AppDir/usr/plugins/sqldrivers/
+          cat > AppDir/AppRun <<'EOF'
+          #!/usr/bin/env bash
+          HERE="$(dirname "$(readlink -f "${0}")")"
+          export LD_LIBRARY_PATH="${HERE}/usr/lib:${LD_LIBRARY_PATH}"
+          export QT_PLUGIN_PATH="${HERE}/usr/plugins"
+          exec "${HERE}/usr/bin/NotesMaster" "$@"
+          EOF
+          chmod +x AppDir/AppRun
           python3 -c "
           import struct, zlib
           w = h = 256
@@ -87,9 +98,10 @@ jobs:
           png += chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
           png += chunk(b'IDAT', zlib.compress(raw))
           png += chunk(b'IEND', b'')
-          open('AppDir/usr/share/icons/hicolor/256x256/apps/notesmaster.png', 'wb').write(png)
+          open('AppDir/notesmaster.png', 'wb').write(png)
           "
-          cat > AppDir/NotesMaster.desktop <<'EOF'
+          cp AppDir/notesmaster.png AppDir/usr/share/icons/hicolor/256x256/apps/notesmaster.png
+          cat > AppDir/notesmaster.desktop <<'EOF'
           [Desktop Entry]
           Type=Application
           Name=NotesMaster
@@ -97,12 +109,7 @@ jobs:
           Icon=notesmaster
           Categories=Office;Utility;
           EOF
-          cp AppDir/NotesMaster.desktop AppDir/usr/share/applications/NotesMaster.desktop
-          export QMAKE=${{ env.Qt6_DIR }}/bin/qmake
-          ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
-
-      - name: Rename artifact
-        run: mv NotesMaster-*.AppImage NotesMaster-x86_64.AppImage
+          ./appimagetool-x86_64.AppImage AppDir NotesMaster-x86_64.AppImage
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
