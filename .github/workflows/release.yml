@@ -68,7 +68,36 @@ jobs:
           chmod +x linuxdeploy-x86_64.AppImage linuxdeploy-plugin-qt-x86_64.AppImage
 
       - name: Package AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+          ARCH: x86_64
         run: |
+          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp build/NotesMaster AppDir/usr/bin/NotesMaster
+          python3 -c "
+          import struct, zlib
+          w = h = 256
+          raw = b''
+          for y in range(h):
+              raw += b'\x00' + bytes([0x2b, 0x57, 0x9a]) * w
+          def chunk(t, d):
+              c = t + d
+              return struct.pack('>I', len(d)) + c + struct.pack('>I', zlib.crc32(c))
+          png = b'\x89PNG\r\n\x1a\n'
+          png += chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+          png += chunk(b'IDAT', zlib.compress(raw))
+          png += chunk(b'IEND', b'')
+          open('AppDir/usr/share/icons/hicolor/256x256/apps/notesmaster.png', 'wb').write(png)
+          "
+          cat > AppDir/NotesMaster.desktop <<'EOF'
+          [Desktop Entry]
+          Type=Application
+          Name=NotesMaster
+          Exec=NotesMaster
+          Icon=notesmaster
+          Categories=Office;Utility;
+          EOF
+          cp AppDir/NotesMaster.desktop AppDir/usr/share/applications/NotesMaster.desktop
           export QMAKE=${{ env.Qt6_DIR }}/bin/qmake
           ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
 
