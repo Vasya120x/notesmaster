@@ -16,3 +16,6 @@ tools/
 .vscode/
 .idea/
 *.user
+*.txt
+*.log
+!CMakeLists.txt
