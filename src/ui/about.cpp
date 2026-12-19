@@ -29,7 +29,11 @@ const char *ABOUT_HTML_EN = R"(
     <li>Printing notes, branches and whole tabs.</li>
 </ul>
 <p style="color:#6b7280;font-size:9pt;">
-    &copy; 2026 NotesMaster. All rights reserved.
+<ul>
+<li>This software is free and open-source.</li>
+<li>If you find it useful, consider supporting future development:</li>
+<li>Bitcoin (BTC): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
+</ul>
 </p>
 )";
 
