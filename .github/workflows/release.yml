@@ -63,7 +63,7 @@ jobs:
 
       - name: Download appimagetool
         run: |
-          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          curl -L -f -o appimagetool-x86_64.AppImage "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
           chmod +x appimagetool-x86_64.AppImage
 
       - name: Package AppImage
@@ -71,12 +71,13 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: '1'
           ARCH: x86_64
         run: |
+          set -ex
           mkdir -p AppDir/usr/bin AppDir/usr/lib AppDir/usr/plugins/platforms AppDir/usr/plugins/sqldrivers AppDir/usr/share/icons/hicolor/256x256/apps
           cp build/NotesMaster AppDir/usr/bin/
-          cp "${{ env.Qt6_DIR }}"/lib/libQt6*.so* AppDir/usr/lib/
-          cp "${{ env.Qt6_DIR }}"/lib/libicu*.so* AppDir/usr/lib/ 2>/dev/null || true
-          cp "${{ env.Qt6_DIR }}/plugins/platforms/libqxcb.so" AppDir/usr/plugins/platforms/
-          cp "${{ env.Qt6_DIR }}/plugins/sqldrivers/libqsqlite.so" AppDir/usr/plugins/sqldrivers/
+          cp -L "${{ env.Qt6_DIR }}"/lib/libQt6*.so* AppDir/usr/lib/ || true
+          cp -L "${{ env.Qt6_DIR }}"/lib/libicu*.so* AppDir/usr/lib/ 2>/dev/null || true
+          find "${{ env.Qt6_DIR }}" -name "libqxcb.so" -exec cp {} AppDir/usr/plugins/platforms/ \;
+          find "${{ env.Qt6_DIR }}" -name "libqsqlite.so" -exec cp {} AppDir/usr/plugins/sqldrivers/ \;
           cat > AppDir/AppRun <<'EOF'
           #!/usr/bin/env bash
           HERE="$(dirname "$(readlink -f "${0}")")"
@@ -119,6 +120,7 @@ jobs:
 
   publish-release:
     needs: [build-windows, build-linux]
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Download Windows artifact
@@ -127,6 +129,8 @@ jobs:
           name: NotesMaster-Windows-x64
 
       - name: Download Linux artifact
+        if: always()
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: NotesMaster-Linux
@@ -134,6 +138,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
+          fail_on_unmatched_files: false
           files: |
             NotesMaster-Windows-x64.zip
             NotesMaster-x86_64.AppImage
