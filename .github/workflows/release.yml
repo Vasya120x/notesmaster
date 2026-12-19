@@ -1,5 +1,8 @@
 name: Release
 
+permissions:
+  contents: write
+
 on:
   push:
     tags:
@@ -110,13 +113,18 @@ jobs:
           Icon=notesmaster
           Categories=Office;Utility;
           EOF
-          ./appimagetool-x86_64.AppImage AppDir NotesMaster-x86_64.AppImage
+          cp AppDir/notesmaster.png AppDir/.DirIcon
+          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool-x86_64.AppImage --no-appstream AppDir NotesMaster-x86_64.AppImage
+          tar -czf NotesMaster-Linux-x64.tar.gz -C AppDir .
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: NotesMaster-Linux
-          path: NotesMaster-x86_64.AppImage
+          path: |
+            NotesMaster-x86_64.AppImage
+            NotesMaster-Linux-x64.tar.gz
+          if-no-files-found: warn
 
   publish-release:
     needs: [build-windows, build-linux]
