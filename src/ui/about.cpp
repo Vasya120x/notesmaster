@@ -51,7 +51,11 @@ const char *ABOUT_HTML_RU = R"(
     <li>Печать заметок, веток и целых вкладок.</li>
 </ul>
 <p style="color:#6b7280;font-size:9pt;">
-    &copy; 2026 NotesMaster. Все права защищены.
+<ul>
+<li>Программа распространяется бесплатно.</li>
+<li>Если она оказалась вам полезной, вы можете поддержать дальнейшую разработку проекта.</li>
+<li>Поддержать (Bitcoin): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
+</ul>
 </p>
 )";
 
