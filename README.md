@@ -19,6 +19,18 @@ A desktop note-taking application built with **C++20 / Qt6 Widgets**.
 - 🌐 **English / Русский** — переключение интерфейса на лету.
   **English / Russian** — switch the interface on the fly.
 
+## Скачивание / Download
+
+Готовые пакеты доступны на странице релизов: **https://github.com/Vasya120x/notesmaster/releases**
+
+Ready-made packages are available on the releases page: **https://github.com/Vasya120x/notesmaster/releases**
+
+| ОС / OS | Пакет / Package |
+|---|---|
+| Windows | `NotesMaster-Windows-x64.zip` |
+| Linux | `NotesMaster-Linux-x64.tar.gz` |
+| macOS | `NotesMaster-macOS.dmg` |
+
 ## Локальная сборка / Local Build
 
 ### Windows
@@ -41,21 +53,36 @@ The script configures CMake, builds the Release version and packages the applica
 
 The script builds the application and produces a portable `NotesMaster-x86_64.AppImage` (requires Qt6 and `libfuse2`).
 
+### macOS
+
+```bash
+brew install cmake ninja qt@6
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt@6)"
+cmake --build build --parallel
+```
+
+Установите зависимости через Homebrew, соберите проект CMake'ом и упакуйте в `.dmg` с помощью `macdeployqt`.
+
+Install the dependencies via Homebrew, build the project with CMake and package it into a `.dmg` using `macdeployqt`.
+
 ## Требования / Requirements
 
 - Компилятор с поддержкой C++20 / C++20-capable compiler
 - Qt 6 (Widgets, Sql)
 - CMake 3.16+
 
-<ul>
-<li>Программа распространяется бесплатно.</li>
-<li>Если она оказалась вам полезной, вы можете поддержать дальнейшую разработку проекта.</li>
-<li>Поддержать (Bitcoin): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
-<li>Пожелания и комментарии присылайте: status.off@mail.ru</li>
-</ul>
-<ul>
-<li>This software is free and open-source.</li>
-<li>If you find it useful, consider supporting future development:</li>
-<li>Bitcoin (BTC): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
-<li>Please send your suggestions and comments to: status.off@mail.ru</li>
-</ul>
+---
+
+## ❤️ Поддержка проекта / Support
+
+Программа распространяется бесплатно с открытым исходным кодом.
+
+This software is free and open-source.
+
+**Донат (Bitcoin / BTC):**
+
+`bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl`
+
+**Почта для пожеланий, предложений и комментариев / Feedback & comments:**
+
+`status.off@mail.ru`
