@@ -82,8 +82,56 @@ jobs:
           name: NotesMaster-Linux
           path: NotesMaster-Linux-x64.tar.gz
 
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install cmake ninja qt@6
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt@6)"
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Package
+        run: |
+          set -ex
+          if [ -f build/NotesMaster ]; then
+            mkdir -p NotesMaster.app/Contents/MacOS NotesMaster.app/Contents/Resources
+            cp build/NotesMaster NotesMaster.app/Contents/MacOS/NotesMaster
+            cat > NotesMaster.app/Contents/Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key>
+            <string>NotesMaster</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.notesmaster.app</string>
+            <key>CFBundleName</key>
+            <string>NotesMaster</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+            "$(brew --prefix qt@6)/bin/macdeployqt" NotesMaster.app -dmg
+            mv NotesMaster.dmg NotesMaster-macOS.dmg
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotesMaster-macOS
+          path: NotesMaster-macOS.dmg
+
   publish-release:
-    needs: [build-windows, build-linux]
+    needs: [build-windows, build-linux, build-macos]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -99,6 +147,13 @@ jobs:
         with:
           name: NotesMaster-Linux
 
+      - name: Download macOS artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: NotesMaster-macOS
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -106,3 +161,4 @@ jobs:
           files: |
             NotesMaster-Windows-x64.zip
             NotesMaster-Linux-x64.tar.gz
+            NotesMaster-macOS.dmg
