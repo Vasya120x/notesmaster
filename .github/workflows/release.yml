@@ -114,8 +114,8 @@ jobs:
           Categories=Office;Utility;
           EOF
           cp AppDir/notesmaster.png AppDir/.DirIcon
-          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool-x86_64.AppImage --no-appstream AppDir NotesMaster-x86_64.AppImage
           tar -czf NotesMaster-Linux-x64.tar.gz -C AppDir .
+          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool-x86_64.AppImage --no-appstream AppDir NotesMaster-x86_64.AppImage || echo "appimagetool failed, continuing with tar.gz"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -150,3 +150,4 @@ jobs:
           files: |
             NotesMaster-Windows-x64.zip
             NotesMaster-x86_64.AppImage
+            NotesMaster-Linux-x64.tar.gz
