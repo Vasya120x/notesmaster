@@ -1,0 +1,22 @@
+﻿
+FullName                                                        Length
+--------                                                        ------
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\crypto.cpp         13900
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\crypto.h             689
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\database.cpp       30926
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\database.h          3631
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\db_smoke_test.cpp   6823
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\i18n.cpp           32100
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\i18n.h               297
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\models.cpp          1158
+C:\Users\Иван\razrab\notesmaster_cpp\src\core\models.h            1554
+C:\Users\Иван\razrab\notesmaster_cpp\src\main.cpp                  717
+C:\Users\Иван\razrab\notesmaster_cpp\artifacts.txt                1471
+C:\Users\Иван\razrab\notesmaster_cpp\CMakeLists.txt               1046
+C:\Users\Иван\razrab\notesmaster_cpp\cppfiles.txt                    5
+C:\Users\Иван\razrab\notesmaster_cpp\exe_check.txt                  90
+C:\Users\Иван\razrab\notesmaster_cpp\proc_check.txt                  0
+C:\Users\Иван\razrab\notesmaster_cpp\pyfiles.txt                  1407
+C:\Users\Иван\razrab\notesmaster_cpp\srclist.txt                   782
+
+

@@ -1,0 +1,22 @@
+﻿
+FullName                                                      Length
+--------                                                      ------
+C:\Users\Иван\razrab\notesmaster\fix_encoding.py                 471
+C:\Users\Иван\razrab\notesmaster\main.py                        3594
+C:\Users\Иван\razrab\notesmaster\make_icons.py                  2983
+C:\Users\Иван\razrab\notesmaster\app\__init__.py                  69
+C:\Users\Иван\razrab\notesmaster\app\core\crypto.py             2182
+C:\Users\Иван\razrab\notesmaster\app\core\database.py          24006
+C:\Users\Иван\razrab\notesmaster\app\core\i18n.py              20519
+C:\Users\Иван\razrab\notesmaster\app\core\models.py             2073
+C:\Users\Иван\razrab\notesmaster\app\core\__init__.py              4
+C:\Users\Иван\razrab\notesmaster\app\ui\about.py                3193
+C:\Users\Иван\razrab\notesmaster\app\ui\editors.py             55709
+C:\Users\Иван\razrab\notesmaster\app\ui\main_window.py         54704
+C:\Users\Иван\razrab\notesmaster\app\ui\search_tags.py          4528
+C:\Users\Иван\razrab\notesmaster\app\ui\startup_dialog.py       7059
+C:\Users\Иван\razrab\notesmaster\app\ui\__init__.py               67
+C:\Users\Иван\razrab\notesmaster\app\utils\security_export.py   6762
+C:\Users\Иван\razrab\notesmaster\app\utils\__init__.py           144
+
+

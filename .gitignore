@@ -1,0 +1,18 @@
+# Build & release folders
+build/
+build*/
+release/
+dist/
+AppDir/
+tools/
+
+# Personal databases
+*.rnote
+*.db
+*.sqlite
+*.bak
+
+# IDE settings
+.vscode/
+.idea/
+*.user
