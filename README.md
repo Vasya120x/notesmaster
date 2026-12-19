@@ -46,3 +46,16 @@ The script builds the application and produces a portable `NotesMaster-x86_64.Ap
 - Компилятор с поддержкой C++20 / C++20-capable compiler
 - Qt 6 (Widgets, Sql)
 - CMake 3.16+
+
+<ul>
+<li>Программа распространяется бесплатно.</li>
+<li>Если она оказалась вам полезной, вы можете поддержать дальнейшую разработку проекта.</li>
+<li>Поддержать (Bitcoin): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
+<li>Пожелания и комментарии присылайте: status.off@mail.ru</li>
+</ul>
+<ul>
+<li>This software is free and open-source.</li>
+<li>If you find it useful, consider supporting future development:</li>
+<li>Bitcoin (BTC): bc1q5fxgky50cmck5pxyt6rzl9f9xw8mytnkd0n7hl</li>
+<li>Please send your suggestions and comments to: status.off@mail.ru</li>
+</ul>
