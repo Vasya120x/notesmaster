@@ -53,11 +53,10 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libfuse2 linuxdeploy fuse
+          sudo apt-get update && sudo apt-get install -y build-essential cmake ninja-build libgl1-mesa-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xfixes0 libxcb-xinerama0 libegl1 libdbus-1-3 libfuse2 wget file
 
       - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=${{ env.Qt6_DIR }}
 
       - name: Build
         run: cmake --build build -j$(nproc)
@@ -70,7 +69,7 @@ jobs:
 
       - name: Package AppImage
         run: |
-          export QMAKE=$(qmake -query QT_INSTALL_BINS)/qmake
+          export QMAKE=${{ env.Qt6_DIR }}/bin/qmake
           ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
 
       - name: Rename artifact
